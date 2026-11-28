@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padmavathy S | Full Stack &amp; Generative AI Developer</title>
+<meta name="description" content="Portfolio of Padmavathy S, full stack developer building skills in Generative AI, LLMs and machine learning.">
+<style>
+  :root { --bg:#f6f7f4; --ink:#1c2321; --muted:#5d6a66; --line:#d9ddd7; --accent:#1f6f5c; --card:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121816; --ink:#e8ece9; --muted:#9aa8a3; --line:#2a3330; --accent:#5fc4a8; --card:#1a2220; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.65; }
+  a { color:var(--accent); }
+  a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  nav { padding:20px 0; border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; gap:18px; flex-wrap:wrap; font-family:system-ui,sans-serif; font-size:15px; }
+  nav a { text-decoration:none; color:var(--muted); }
+  nav a:hover { color:var(--accent); }
+  nav .name { color:var(--ink); font-weight:700; margin-right:auto; }
+  header { padding:64px 0 40px; }
+  h1 { font-size:clamp(2.1rem,7vw,3.2rem); line-height:1.1; margin:0 0 16px; letter-spacing:-0.02em; }
+  .lead { font-size:1.15rem; color:var(--muted); max-width:34em; margin:0 0 24px; }
+  .btn { display:inline-block; padding:10px 20px; border-radius:6px; background:var(--accent); color:var(--bg); text-decoration:none; font-family:system-ui,sans-serif; font-weight:600; margin:0 8px 8px 0; }
+  .btn.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  section { padding:40px 0; border-top:1px solid var(--line); }
+  h2 { font-size:1.5rem; margin:0 0 20px; }
+  .skills { display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; margin:0; font-family:system-ui,sans-serif; font-size:14px; }
+  .skills li { border:1px solid var(--line); background:var(--card); padding:4px 12px; border-radius:999px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
+  .card h3 { margin:0 0 4px; font-size:1.15rem; }
+  .card p { margin:0 0 10px; color:var(--muted); }
+  .card ul { margin:0 0 10px; padding-left:20px; color:var(--muted); }
+  .meta { font-family:system-ui,sans-serif; font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .links { font-family:system-ui,sans-serif; font-size:14px; }
+  footer { padding:32px 0 48px; border-top:1px solid var(--line); color:var(--muted); font-family:system-ui,sans-serif; font-size:14px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="name">Padmavathy S</span>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <h1>Hi, I'm Padmavathy surendren. I build web apps and AI tools.</h1>
+    <p class="lead">Full stack developer with several years of experience, now building Generative AI projects with Python, LLMs and machine learning.</p>
+    <a class="btn" href="#projects">See my projects</a>
+    <a class="btn alt" href="resume.pdf">Download resume</a>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I have delivered web solutions and led projects from start to finish. I am passionate about Generative AI and keep building skills to apply LLMs and AI-driven solutions to real business goals. Based in Chennai.</p>
+    <ul class="skills" aria-label="Skills">
+      <li>Python</li><li>Generative AI</li><li>LLM API integration</li><li>RAG</li>
+      <li>FastAPI</li><li>FAISS</li><li>NLP</li><li>NLTK</li><li>spaCy</li>
+      <li>Machine Learning</li><li>ANN / CNN / RNN / LSTM</li><li>Transformers</li>
+      <li>Scikit-learn</li><li>TensorFlow</li><li>HuggingFace</li>
+      <li>NumPy</li><li>Pandas</li><li>Feature Engineering</li><li>Jupyter</li>
+      <li>Node.js</li><li>React</li><li>MySQL</li><li>Laravel</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="card">
+      <h3>AI Voice Chatbot</h3>
+      <p>A conversational voice assistant. It converts spoken input to text, generates a contextual reply with an LLM, and speaks the reply back.</p>
+      <div class="meta">Python, Speech Recognition, OpenAI API / LLM, Text-to-Speech, API integration</div>
+      <div class="links"><a href="https://github.com/padmavathy-mca/AI-VOICE-CHATBOT">Source code</a></div>
+    </article>
+
+    <article class="card">
+      <h3>Customer Churn Prediction</h3>
+      <p>A machine learning classification project that predicts which customers may leave, so teams can act early on retention.</p>
+      <ul>
+        <li>Exploratory data analysis, data cleaning, categorical encoding and feature engineering</li>
+        <li>Evaluated models with accuracy, precision, recall, F1-score, ROC-AUC and confusion matrix</li>
+        <li>Identified the key features that drive churn</li>
+      </ul>
+      <div class="meta">Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn</div>
+      <div class="links"><a href="https://github.com/padmavathy-mca/customer-churn-prediction">Source code</a></div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="card">
+      <h3>Project Lead, Abhar Technologies and Services</h3>
+      <div class="meta">May 2021 to Jan 2022 &middot; Bangalore</div>
+      <ul>
+        <li>Designed and built RESTful web APIs with Node.js and MySQL, with React, HTML5, CSS3 and Bootstrap on the frontend</li>
+        <li>Managed system rollouts, migrations and updates with WIPRO</li>
+        <li>Worked on smart metering, analytics, enterprise mobility and web services</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Full Stack Developer, Spiceup India</h3>
+      <div class="meta">Mar 2018 to May 2020 &middot; Bangalore</div>
+      <ul>
+        <li>Trained candidates in PHP using real-time projects with the Laravel framework</li>
+        <li>Delivered training in an interactive, responsive and friendly way</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Android Application Developer, Adeptros IT Solutions</h3>
+      <div class="meta">May 2014 to Aug 2016 &middot; Bangalore</div>
+      <ul>
+        <li>Developed Android apps and delivered projects on time</li>
+        <li>Designed the app UI in Android Studio</li>
+        <li>Connected an Android app to Arduino over HTTP</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="education">
+    <h2>Education and training</h2>
+    <p><strong>Generative AI</strong>, Techpanda (training)<br>
+    <strong>Master in Computer Applications</strong>, Anna University Regional Campus Madurai, 2011 to 2014<br>
+    <strong>BSc Computer Science</strong>, N.P.R. Arts and Science College, Natham, 2008 to 2011</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Open to full stack and Generative AI roles. Email is the best way to reach me.</p>
+    <p>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=padmavathy6.mca@gmail.com" target="_blank" rel="noopener">Gmail</a> &middot;
+      <a href="https://github.com/padmavathy-mca">GitHub</a> &middot;
+      <a href="https://www.linkedin.com/in/padmavathy-s0603">LinkedIn</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Padmavathy S &middot; Chennai</div>
+</footer>
+
+</body>
+</html>
