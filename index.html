@@ -30,6 +30,8 @@
   h2 { font-size:1.5rem; margin:0 0 20px; }
   .skills { display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; margin:0; font-family:system-ui,sans-serif; font-size:14px; }
   .skills li { border:1px solid var(--line); background:var(--card); padding:4px 12px; border-radius:999px; }
+  .tech-title { font-family:system-ui,sans-serif; font-size:0.95rem; color:var(--muted); margin:24px 0 10px; font-weight:600; }
+  .tech-title:first-of-type { margin-top:0; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
   .card h3 { margin:0 0 4px; font-size:1.15rem; }
   .card p { margin:0 0 10px; color:var(--muted); }
@@ -45,6 +47,7 @@
   <div class="wrap">
     <span class="name">Padmavathy S</span>
     <a href="#about">About</a>
+    <a href="#technologies">Technologies</a>
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
@@ -53,7 +56,7 @@
 
 <main class="wrap">
   <header>
-    <h1>Hi, I'm Padmavathy Surendren. I build web apps and AI tools.</h1>
+    <h1>Hi, I'm Padmavathy. I build web apps and AI tools.</h1>
     <p class="lead">Full stack developer with several years of experience, now building Generative AI projects with Python, LLMs and machine learning.</p>
     <a class="btn" href="#projects">See my projects</a>
     <a class="btn alt" href="resume.pdf">Download resume</a>
@@ -62,18 +65,50 @@
   <section id="about">
     <h2>About me</h2>
     <p>I have delivered web solutions and led projects from start to finish. I am passionate about Generative AI and keep building skills to apply LLMs and AI-driven solutions to real business goals. Based in Chennai.</p>
-    <ul class="skills" aria-label="Skills">
-      <li>Python</li><li>Generative AI</li><li>LLM API integration</li><li>RAG</li>
-      <li>FastAPI</li><li>FAISS</li><li>NLP</li><li>NLTK</li><li>spaCy</li>
-      <li>Machine Learning</li><li>ANN / CNN / RNN / LSTM</li><li>Transformers</li>
-      <li>Scikit-learn</li><li>TensorFlow</li><li>HuggingFace</li>
-      <li>NumPy</li><li>Pandas</li><li>Feature Engineering</li><li>Jupyter</li>
-      <li>Node.js</li><li>React</li><li>MySQL</li><li>Laravel</li>
+  </section>
+
+  <section id="technologies">
+    <h2>Technologies</h2>
+
+    <h3 class="tech-title">Generative AI &amp; LLMs</h3>
+    <ul class="skills">
+      <li>LLM API integration</li><li>RAG</li><li>FAISS</li><li>AI agents</li>
+      <li>Google Gemini</li><li>xAI Grok</li><li>GPT models</li>
+      <li>Hugging Face Transformers</li><li>Multilingual embeddings</li>
+    </ul>
+
+    <h3 class="tech-title">Machine Learning &amp; Data</h3>
+    <ul class="skills">
+      <li>Python</li><li>NumPy</li><li>Pandas</li><li>Scikit-learn</li><li>TensorFlow</li>
+      <li>ANN</li><li>CNN</li><li>RNN</li><li>LSTM</li><li>NLP</li><li>NLTK</li><li>spaCy</li>
+      <li>Feature Engineering</li><li>Matplotlib</li><li>Seaborn</li>
+    </ul>
+
+    <h3 class="tech-title">Backend &amp; APIs</h3>
+    <ul class="skills">
+      <li>FastAPI</li><li>Node.js</li><li>REST APIs</li><li>JWT</li><li>MySQL</li><li>Laravel (PHP)</li>
+    </ul>
+
+    <h3 class="tech-title">Frontend &amp; Apps</h3>
+    <ul class="skills">
+      <li>React</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li><li>Streamlit</li><li>Android Studio</li>
+    </ul>
+
+    <h3 class="tech-title">Automation &amp; Tools</h3>
+    <ul class="skills">
+      <li>n8n</li><li>NewsAPI</li><li>Gmail integration</li><li>Git &amp; GitHub</li><li>Jupyter Notebook</li><li>Kaggle</li>
     </ul>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
+
+    <article class="card">
+      <h3>Bilingual EdTech Support Bot</h3>
+      <p>A student support assistant for English and Tamil. It answers only from approved help articles, escalates billing and security issues to humans, and keeps student data isolated with JWT and read-only access. Runs locally with no external APIs.</p>
+      <div class="meta">Python, FastAPI, FAISS, multilingual embeddings, JWT</div>
+      <div class="links"><a href="https://github.com/padmavathy-mca/bilingual-edtech-support-bot">Source code</a></div>
+    </article>
 
     <article class="card">
       <h3>Lingua AI: Multilingual Chatbot</h3>
@@ -138,13 +173,14 @@
   <section id="education">
     <h2>Education and training</h2>
     <p><strong>Generative AI</strong>, Techpanda (training)<br>
+    <strong><a href="https://www.udemy.com/course/data-science-ai-masters-from-python-to-gen-ai">Data Science &amp; AI Masters: From Python to Gen AI</a></strong>, Udemy (course)<br>
     <strong>Master in Computer Applications</strong>, Anna University Regional Campus Madurai, 2011 to 2014<br>
     <strong>BSc Computer Science</strong>, N.P.R. Arts and Science College, Natham, 2008 to 2011</p>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>Open to Full Stack and Generative AI roles.</p>
+    <p>Open to full stack and Generative AI roles. Email is the best way to reach me.</p>
     <p>
       <a href="https://mail.google.com/mail/?view=cm&fs=1&to=padmavathy6.mca@gmail.com" target="_blank" rel="noopener">Gmail</a> &middot;
       <a href="https://github.com/padmavathy-mca">GitHub</a> &middot;
