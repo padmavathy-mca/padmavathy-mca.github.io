@@ -1,0 +1,7 @@
+name = "portfolio-ai"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Check the current model name in Google's Gemini API docs before deploying.
+GEMINI_MODEL = "gemini-3.8-flash"
