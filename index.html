@@ -67,6 +67,28 @@
   strong { color:#fff; }
 
   footer { padding:36px 0 56px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+
+  /* AI assistant widget */
+  #ai-fab { position:fixed; right:20px; bottom:20px; z-index:50; display:flex; align-items:center; gap:8px; padding:12px 18px; border:0; border-radius:999px; cursor:pointer; font:inherit; font-weight:700; color:#0b0f14; background:linear-gradient(90deg,var(--accent),var(--accent2)); box-shadow:0 8px 28px rgba(0,0,0,.45); transition:transform .15s; }
+  #ai-fab:hover { transform:translateY(-2px); }
+  #ai-fab:focus-visible, #ai-panel button:focus-visible, #ai-input:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  #ai-panel { position:fixed; right:20px; bottom:80px; z-index:50; width:min(380px,calc(100vw - 40px)); height:min(540px,calc(100vh - 110px)); display:none; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,.55); overflow:hidden; }
+  #ai-panel.open { display:flex; }
+  .ai-head { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--line); color:#fff; font-weight:700; }
+  .ai-head small { display:block; color:var(--muted); font-weight:400; font-size:12px; }
+  #ai-close { background:none; border:0; color:var(--muted); font-size:22px; cursor:pointer; line-height:1; }
+  #ai-log { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:88%; padding:10px 13px; border-radius:12px; font-size:14.5px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .msg.bot { align-self:flex-start; background:#18222f; color:var(--ink); border:1px solid var(--line); }
+  .msg.user { align-self:flex-end; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0b0f14; }
+  .msg.typing { color:var(--muted); font-style:italic; }
+  #ai-chips { display:flex; flex-wrap:wrap; gap:8px; padding:0 14px 10px; }
+  #ai-chips button { background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  #ai-chips button:hover { background:rgba(255,255,255,.15); }
+  #ai-form { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); }
+  #ai-input { flex:1; min-width:0; background:#0b0f14; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; font-size:14.5px; }
+  #ai-send { border:0; border-radius:8px; padding:0 16px; font:inherit; font-weight:700; cursor:pointer; color:#0b0f14; background:var(--accent); }
+  #ai-send:disabled { opacity:.5; cursor:default; }
 </style>
 </head>
 <body>
@@ -85,7 +107,7 @@
 <main class="wrap">
   <header>
     <p class="hello">Full Stack &amp; Generative AI Developer</p>
-    <h1>Hi, I'm <span>Padmavathy surendren</span>. I build web apps and AI tools.</h1>
+    <h1>Hi, I'm <span>Padmavathy</span>. I build web apps and AI tools.</h1>
     <p class="lead">Full stack developer with several years of experience, now building Generative AI projects with Python, LLMs and machine learning.</p>
     <a class="btn" href="#projects">See my projects</a>
     <a class="btn alt" href="resume.pdf">Download resume</a>
@@ -201,7 +223,8 @@
 
   <section id="education">
     <h2>Education and training</h2>
-    <p><strong>Generative AI</strong>, Techpanda <br>
+    <p><strong>Generative AI</strong>, Techpanda (training)<br>
+    <strong><a href="https://www.udemy.com/course/data-science-ai-masters-from-python-to-gen-ai">Data Science &amp; AI Masters: From Python to Gen AI</a></strong>, Udemy (course)<br>
     <strong>Master in Computer Applications</strong>, Anna University Regional Campus Madurai, 2011 to 2014<br>
     <strong>BSc Computer Science</strong>, N.P.R. Arts and Science College, Natham, 2008 to 2011</p>
   </section>
@@ -220,6 +243,120 @@
 <footer>
   <div class="wrap">&copy; 2026 Padmavathy S &middot; Chennai</div>
 </footer>
+
+
+<button id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel">&#10024; Ask about Padmavathy</button>
+
+<div id="ai-panel" role="dialog" aria-label="Portfolio assistant">
+  <div class="ai-head">
+    <div>Portfolio Assistant<small>AI answers based on this portfolio</small></div>
+    <button id="ai-close" type="button" aria-label="Close assistant">&times;</button>
+  </div>
+  <div id="ai-log" role="log" aria-live="polite"></div>
+  <div id="ai-chips"></div>
+  <form id="ai-form">
+    <input id="ai-input" type="text" maxlength="500" placeholder="Ask a question..." aria-label="Your question" autocomplete="off">
+    <button id="ai-send" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  // After deploying the Worker, paste its URL here (see worker/README steps).
+  var API_URL = "https://portfolio-ai.YOUR-SUBDOMAIN.workers.dev";
+
+  var fab = document.getElementById("ai-fab");
+  var panel = document.getElementById("ai-panel");
+  var closeBtn = document.getElementById("ai-close");
+  var log = document.getElementById("ai-log");
+  var chips = document.getElementById("ai-chips");
+  var form = document.getElementById("ai-form");
+  var input = document.getElementById("ai-input");
+  var sendBtn = document.getElementById("ai-send");
+  var history = [];
+  var greeted = false;
+
+  var STARTERS = [
+    "What AI projects has she built?",
+    "Which projects use RAG?",
+    "What is her experience?",
+    "How can I contact her?"
+  ];
+  var FALLBACK = "Sorry, I can't answer right now. Please use the Contact section on this page to reach Padmavathy.";
+
+  function add(role, text, cls) {
+    var d = document.createElement("div");
+    d.className = "msg " + (role === "user" ? "user" : "bot") + (cls ? " " + cls : "");
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function toggle(open) {
+    panel.classList.toggle("open", open);
+    fab.setAttribute("aria-expanded", String(open));
+    if (open) {
+      if (!greeted) {
+        greeted = true;
+        add("bot", "Hi! I can answer questions about Padmavathy's projects, skills and experience.");
+        STARTERS.forEach(function (q) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = q;
+          b.addEventListener("click", function () { send(q); });
+          chips.appendChild(b);
+        });
+      }
+      input.focus();
+    } else {
+      fab.focus();
+    }
+  }
+
+  async function send(text) {
+    text = (text || "").trim();
+    if (!text || sendBtn.disabled) return;
+    chips.style.display = "none";
+    add("user", text);
+    history.push({ role: "user", content: text });
+    input.value = "";
+    sendBtn.disabled = true;
+    var wait = add("bot", "Thinking...", "typing");
+
+    var reply = FALLBACK;
+    if (API_URL.indexOf("YOUR-SUBDOMAIN") === -1) {
+      try {
+        var res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history.slice(-6) }),
+          signal: AbortSignal.timeout(20000)
+        });
+        if (res.status === 429) {
+          reply = "Please wait a moment and try again.";
+        } else if (res.ok) {
+          var data = await res.json();
+          if (data && typeof data.reply === "string" && data.reply) reply = data.reply;
+        }
+      } catch (e) { /* keep fallback */ }
+    }
+
+    wait.remove();
+    add("bot", reply);
+    history.push({ role: "assistant", content: reply });
+    sendBtn.disabled = false;
+    input.focus();
+  }
+
+  fab.addEventListener("click", function () { toggle(!panel.classList.contains("open")); });
+  closeBtn.addEventListener("click", function () { toggle(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("open")) toggle(false);
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
+})();
+</script>
 
 </body>
 </html>
